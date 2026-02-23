@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oficiální web – YouTube & Discord</title>
+  <meta name="description" content="Oficiální web – YouTube kanál a Discord komunita." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.12);
+      --text: #e6e9f0;
+      --muted: #aab0c2;
+      --yt: #ff0033;
+      --dc: #5865F2;
+      --accent: #22d3ee;
+      --glow: 0 0 40px rgba(34,211,238,.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, #1b255a 0%, transparent 40%),
+                  radial-gradient(900px 500px at 90% 10%, #0ea5e9 0%, transparent 35%),
+                  linear-gradient(180deg, #070a12, var(--bg));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .noise { position: fixed; inset: 0; pointer-events: none; opacity: .05; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="4"/></filter><rect width="120" height="120" filter="url(%23n)"/></svg>'); }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 20px 80px; }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 900px) { header { grid-template-columns: 1fr; } }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--glow);
+      backdrop-filter: blur(10px);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float { 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-6px)} }
+
+    .badge { display:inline-flex; gap:8px; align-items:center; padding:6px 12px; border-radius:999px; background: rgba(34,211,238,.15); color:#aef0ff; border:1px solid rgba(34,211,238,.35); font-size:12px; margin-bottom:12px }
+
+    h1 { font-size: clamp(32px, 4vw, 56px); margin: 8px 0 12px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 18px; max-width: 520px; }
+
+    .cta { display:flex; gap:16px; margin-top: 24px; flex-wrap: wrap; }
+
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 14px 20px; border-radius: 14px; text-decoration:none; color:#fff;
+      border:1px solid transparent; font-weight:600; letter-spacing:.2px;
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn.yt { background: linear-gradient(135deg, #ff0033, #ff5a5a); }
+    .btn.dc { background: linear-gradient(135deg, #5865F2, #8b93ff); }
+
+    .stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:24px }
+    .stat { background: var(--card); border:1px solid var(--card-border); border-radius:16px; padding:16px; text-align:center }
+    .stat b { font-size:22px }
+    .stat span { color: var(--muted); font-size:12px }
+
+    .media {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 16px;
+    }
+
+    .embed {
+      position: relative; padding-top: 56.25%; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    }
+    .embed iframe { position:absolute; inset:0; width:100%; height:100%; border:0 }
+
+    .grid { display:grid; grid-template-columns: 2fr 1fr; gap:24px; margin-top:48px }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr } }
+
+    .card { background: var(--card); border:1px solid var(--card-border); border-radius:22px; padding:22px }
+    .card h2 { margin:0 0 10px }
+    .card p { color: var(--muted) }
+
+    footer { text-align:center; margin-top:64px; color:#7f87a7; font-size:14px }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <span class="badge">🔥 Oficiální stránka</span>
+        <h1>Dandys_ytb / GTA 5</h1>
+        <p class="lead">Vítej! Tady najdeš moje nejnovější videa a komunitu na Discordu. Přidej se a buď u všeho.</p>
+        <div class="cta">
+          <a class="btn yt" href="https://www.youtube.com/@DANDYS_YTB1" target="_blank">▶️ YouTube kanál</a>
+          <a class="btn dc" href="https://discord.gg/XebpFA29G" target="_blank">💬 Discord server</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>⚡</b><span>Pravidelný obsah</span></div>
+          <div class="stat"><b>🎮</b><span>Komunita</span></div>
+          <div class="stat"><b>🚀</b><span>Rychlý růst</span></div>
+        </div>
+      </div>
+      <div class="media">
+        <div class="embed">
+          <!-- Poslední video / trailer -->
+          <iframe src="https://www.youtube.com/embed/b7PpYsqDV-4" allowfullscreen></iframe>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>O kanálu</h2>
+        <p>Točím GTA 5 videa, zábavné momenty, mise a další content ze světa GTA. Přidej se a buď u toho 🚗💥</p>
+      </div>
+      <div class="card">
+        <h2>Discord</h2>
+        <p>Přidej se na server – chat, oznámení o videích a exkluzivní věci.</p>
+        <iframe src="https://discord.com/widget?id=SERVER_ID&theme=dark" width="100%" height="300" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 • TVŮJ NÁZEV • Vytvořeno s ❤️
+    </footer>
+  </div>
+</body>
+</html>
